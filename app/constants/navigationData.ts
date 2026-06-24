@@ -3,7 +3,7 @@ import { NavigationData } from "../types/navigation";
 export const navigationData: NavigationData = {
   aboutSubmenu: [
     { label: "Our Mission", href: "/about/our-mission" },
-    { label: "Our Team", href: "/about/our-team" },
+    // { label: "Our Team", href: "/about/our-team" },
     { label: "Documents", href: "/about/documents" },
   ],
 

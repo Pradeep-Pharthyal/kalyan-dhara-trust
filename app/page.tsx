@@ -18,9 +18,9 @@ export default function Home() {
       <div className="pt-30">
         <HeroSection slides={heroSlides} />
         <ValueProposition />
+        <CowWelfareVideo/>
         <ProgramsPreview />
         <OurMissionAndVision/>
-        <CowWelfareVideo/>
         <LiveCausesSection data={liveCasesData}/>
         <FaqSection data={faqData}/>
         <CTASection />

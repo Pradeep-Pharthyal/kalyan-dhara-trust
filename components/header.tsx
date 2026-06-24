@@ -43,7 +43,7 @@ export function Header() {
             </p>
             <span className="bg-white/15 backdrop-blur-sm border border-white/30 px-3 py-0 rounded-full text-xs font-bold tracking-wider">
               PAN:
-              <span className="text-yellow-300 ml-1 text-xs">AAGTK3801P</span>
+              <span className="text-yellow-300 ml-1 text-xs">FRGPP2570C</span>
             </span>
           </div>
 
