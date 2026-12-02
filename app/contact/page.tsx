@@ -6,8 +6,7 @@ import { useState } from "react";
 import { Mail, Phone, MapPin, Loader2, ChevronDown } from "lucide-react";
 import { Footer } from "@/components/footer";
 import Hero from "@/components/common/Hero";
-import { contactHeroDetails } from "../constants/heroDetails";
-import { faqData } from "../constants/faqData";
+import { emailHref, faqData, pageHeaders, phoneHref, siteSettings } from "@/lib/content";
 import FaqSection from "@/components/common/FaqSection";
 
 export default function ContactPage() {
@@ -57,7 +56,7 @@ export default function ContactPage() {
     <>
       <div className="pt-30">
         {/* Hero */}
-        <Hero data={contactHeroDetails} />
+        <Hero data={pageHeaders.contact} />
 
         {/* Contact Section */}
         <section className="py-20 px-4 sm:px-6 lg:px-8">
@@ -72,7 +71,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-bold mb-1">Address</h3>
                     <p className="text-muted-foreground">
-                      Jenoli Ranikhet, Uttarakhand 263645
+                      {siteSettings.address}
                     </p>
                   </div>
                 </div>
@@ -82,10 +81,10 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-bold mb-1">Email</h3>
                     <a
-                      href="mailto:info@kalyandharatrust.orgg"
+                      href={emailHref}
                       className="text-[#3eb249] hover:underline"
                     >
-                      info@kalyandharatrust.org
+                      {siteSettings.email}
                     </a>
                   </div>
                 </div>
@@ -95,24 +94,26 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-bold mb-1">Phone</h3>
                     <a
-                      href="tel:+919876543210"
+                      href={phoneHref}
                       className="text-[#3eb249] hover:underline"
                     >
-                      +91 7302016664
+                      {siteSettings.phone}
                     </a>
                   </div>
                 </div>
               </div>
 
               {/* Map Placeholder */}
-              <div className="bg-muted rounded-lg overflow-hidden h-64 md:h-80 lg:h-96">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3469.250797170678!2d79.45456577553665!3d29.596394775152287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjnCsDM1JzQ3LjAiTiA3OcKwMjcnMjUuNyJF!5e0!3m2!1sen!2sin!4v1768831115642!5m2!1sen!2sin"
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
+              {siteSettings.mapEmbedUrl && (
+                <div className="bg-muted rounded-lg overflow-hidden h-64 md:h-80 lg:h-96">
+                  <iframe
+                    src={siteSettings.mapEmbedUrl}
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              )}
             </div>
 
             {/* Contact Form */}

@@ -1,0 +1,16 @@
+{
+  "bank": {
+    "accountName": "Kalyan Dhara Trust",
+    "accountNumber": "32430210001288",
+    "ifsc": "UCBA0003243",
+    "bankName": "UCO Bank",
+    "accountType": "Current",
+    "branch": "Ranikhet, Uttarakhand - 263645"
+  },
+  "upi": {
+    "upiId": "7302016664@ucobank",
+    "holderName": "Kalyan Dhara Trust",
+    "bankName": "UCO Bank",
+    "qrImage": "/images/donation/upi-qr.png"
+  }
+}

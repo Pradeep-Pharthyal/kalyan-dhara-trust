@@ -66,9 +66,10 @@ This is primarily a static/reactive content website with a small server-side API
 - `app/services/`
   - `manualPayment.service.ts` — client-side service for posting manual payment / GPay donation data
 
-- `app/constants/` and `app/types/`
-  - `constants/` — static content definitions for navigation, home hero slides, mission pillars, FAQ, bank details, etc.
-  - `types/` — shared TypeScript types for donations, programs, FAQs, heroes, etc.
+- `content/` — all site content (JSON + Markdoc blog posts), edited via the Keystatic admin at `/keystatic` (see `CMS.md`)
+- `lib/content/` — typed loaders for `content/` (`index.ts`), blog reader (`blog.ts`), icon/colour option maps
+- `keystatic.config.ts` — admin panel schema (one form per content file)
+- `app/types/` — shared TypeScript types for donations, programs, FAQs, heroes, etc.
 
 - Root config files
   - `package.json`, `pnpm-lock.yaml` / `package-lock.json`, `tsconfig.json`, `next.config.mjs`, `postcss.config.mjs`
@@ -77,8 +78,8 @@ This is primarily a static/reactive content website with a small server-side API
 
 ### Page rendering
 - Next.js App Router renders pages from `app/`.
-- Pages compose reusable UI from `components/` and static content from `app/constants/`.
-- Static page data is mostly hard-coded in constants and arrays.
+- Pages compose reusable UI from `components/` and content from `@/lib/content`, which bundles the JSON files in `content/` at build time.
+- Blog posts are read from `content/blog/*.mdoc` with the Keystatic reader (server components).
 
 ### Theme flow
 - `RootLayoutClient` wraps the app with `ThemeProvider`.
@@ -130,7 +131,7 @@ This is primarily a static/reactive content website with a small server-side API
 ## 5. Database / Models
 
 - There is no database layer or ORM in this codebase.
-- Data is stored mostly as static constants and local React state.
+- Content is stored as files in `content/` (Git-based CMS via Keystatic); edits from the admin panel are commits to GitHub.
 - Email notifications are the only server-side persistence behavior.
 - The blog list page is static only; blog detail route pages are not implemented in the current codebase.
 
@@ -182,7 +183,7 @@ npm run start
 - Uses the **Next.js App Router** structure with `app/` directories and route segments.
 - Client-only functionality is annotated with `"use client"`, mainly for interactive pages and custom hooks.
 - Styling is based on Tailwind utility classes and a small `cn()` helper for class merging.
-- Static content and page data are centralized in `app/constants/`.
+- Content is centralized in `content/` and accessed through `@/lib/content`; never hard-code editable text in components.
 - UI is modularized into domain-specific folders: `components/home`, `components/about`, `components/donations`, and shared `components/ui` primitives.
 - Payment logic is separated into `app/utils/` for SDK behavior and `app/services/` for API request logic.
 - Email functions are centralized under `lib/mail/` with one `transporter` configuration file.
@@ -190,6 +191,6 @@ npm run start
 ## 9. Notes / Observations
 
 - The Razorpay path is currently gated by `SHOW_RAZORPAY = false` in `app/donate/page.tsx`.
-- There is no database schema or external CMS; all content is hard-coded.
+- There is no database; content is managed through Keystatic (Git-based CMS) — see `CMS.md`.
 - The project uses both `pnpm-lock.yaml` and `package-lock.json`; the active package manager appears to be npm based on scripts.
 - The existing README covers many project details, but `PROJECT_OVERVIEW.md` is intended to capture architecture and code-level behavior.

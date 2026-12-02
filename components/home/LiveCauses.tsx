@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { LiveCase } from "@/app/types/liveCauses";
 import Link from "next/link";
+import { homeLiveCausesSection } from "@/lib/content";
 
 type Props = {
   data: LiveCase[];
@@ -24,10 +25,9 @@ export default function LiveCausesSection({ data }: Props) {
       <div className="max-w-7xl mx-auto">
         {/* Section Heading */}
         <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Live Causes</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{homeLiveCausesSection.heading}</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Your support can make a real difference. Explore our ongoing causes
-            and help us bring care, protection, and hope where it’s needed most.
+            {homeLiveCausesSection.description}
           </p>
         </div>
 

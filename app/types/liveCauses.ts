@@ -5,7 +5,4 @@ export interface LiveCase {
   title: string;
   description: string;
   status: CaseStatus;
-  targetAmount: number;
-  raisedAmount?: number; // ✅ optional
-  deadline: string;
 }

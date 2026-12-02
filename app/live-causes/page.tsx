@@ -4,65 +4,19 @@ import Hero from "@/components/common/Hero"
 import Link from "next/link"
 import { Footer } from "@/components/footer"
 import { AlertCircle, CheckCircle } from "lucide-react"
-import { liveCasesHeroDetails } from "../constants/heroDetails"
-import { liveCasesData } from "../constants/liveCausesData"
+import { liveCasesData, pageHeaders } from "@/lib/content"
 
 export default function LiveCasesPage() {
-  // const cases = [
-  //   {
-  //     id: 1,
-  //     title: "Support Gau Mata Care Program",
-  //     description:
-  //       "Ravi, age 8, urgently needs emergency surgery. Our medical fund is helping his family cover the treatment costs.",
-  //     status: "active",
-  //     targetAmount: 50000,
-  //     raisedAmount: 32000,
-  //     deadline: "Dec 31, 2024",
-  //   },
-  //   {
-  //     id: 2,
-  //     title: "Education Scholarship for Priya",
-  //     description:
-  //       "Priya is a bright student but lacks resources for higher education. Help us sponsor her engineering degree.",
-  //     status: "active",
-  //     targetAmount: 150000,
-  //     raisedAmount: 98000,
-  //     deadline: "Jan 15, 2025",
-  //   },
-  //   {
-  //     id: 3,
-  //     title: "Livelihood Support for Farmer's Family",
-  //     description:
-  //       "Rajesh lost his crops in the flood. We're helping him restart his farming business and support his family.",
-  //     status: "active",
-  //     targetAmount: 75000,
-  //     raisedAmount: 45000,
-  //     deadline: "Jan 10, 2025",
-  //   },
-  //   {
-  //     id: 4,
-  //     title: "Safe Home for Orphan Children",
-  //     description: "We're establishing a safe home for 10 orphan children who need shelter, care, and education.",
-  //     status: "completed",
-  //     targetAmount: 200000,
-  //     raisedAmount: 200000,
-  //     deadline: "Completed",
-  //   },
-  // ]
-
-  const getProgress = (raised: number, target: number) => (raised / target) * 100
-
   return (
     <>
       <div className="pt-30">
         {/* Hero */}
-        <Hero data={liveCasesHeroDetails}/>
+        <Hero data={pageHeaders.liveCauses}/>
 
         {/* Cases */}
         <section className="py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto space-y-6">
             {liveCasesData.map((caseItem) => {
-              // const progress = getProgress(caseItem.raisedAmount, caseItem.targetAmount)
               const isCompleted = caseItem.status === "completed"
 
               return (
@@ -88,24 +42,6 @@ export default function LiveCasesPage() {
                     </span>
                   </div>
 
-                  {/* Progress Bar */}
-                  {/* <div className="mb-6">
-                    <div className="flex justify-between mb-2">
-                      <span className="text-sm font-semibold">₹{caseItem.raisedAmount.toLocaleString()}</span>
-                      <span className="text-sm text-muted-foreground">
-                        Goal: ₹{caseItem.targetAmount.toLocaleString()}
-                      </span>
-                    </div>
-                    <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
-                      <div
-                        className="bg-[#3eb249] h-full rounded-full transition-all duration-500"
-                        style={{ width: `${Math.min(progress, 100)}%` }}
-                      ></div>
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-2">
-                      {Math.round(progress)}% funded • Deadline: {caseItem.deadline}
-                    </p>
-                  </div> */}
 
                   {!isCompleted && (
                     <Link href="/donate" className="bg-[#3eb249] text-white px-6 py-2 rounded-lg hover:bg-[#35a042] transition-colors font-semibold cursor-pointer">

@@ -1,7 +1,7 @@
 import { TeamMember } from "@/components/about/team-member"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
-import { teamData } from "@/app/constants/teamAndTestimonial"
+import { teamData } from "@/lib/content"
 
 export default function OurTeamPage() {
   

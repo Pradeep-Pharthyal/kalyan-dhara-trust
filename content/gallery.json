@@ -1,0 +1,20 @@
+{
+  "albums": [
+    {
+      "title": "Education Programs",
+      "images": []
+    },
+    {
+      "title": "Healthcare Camps",
+      "images": []
+    },
+    {
+      "title": "Community Events",
+      "images": []
+    },
+    {
+      "title": "Environmental Activities",
+      "images": []
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 "use client"
 
-import { coreValues } from "@/app/constants/coreValues"
+import { coreValues, coreValuesHeading } from "@/lib/content"
 
 export function ValueProposition() {
 
   return (
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 animate-fade-in-down">Our Core Values</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 animate-fade-in-down">{coreValuesHeading}</h2>
         <div className="grid md:grid-cols-3 gap-8">
           {coreValues.map((value, idx) => {
             const Icon = value.icon

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { ArrowUp } from "lucide-react"
+import { whatsappHref } from "@/lib/content"
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -37,7 +38,7 @@ export function FloatingIcons() {
     <>
       {/* WhatsApp Icon */}
       <a
-        href="https://wa.me/917302016664"
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 left-6 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform z-40"

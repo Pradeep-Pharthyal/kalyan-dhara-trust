@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronLeft, Phone, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { programsData } from "@/app/constants/programsData";
+import { emailHref, phoneHref, programsData, siteSettings } from "@/lib/content";
 import Program from "@/components/common/Program";
 import TaxBenefitNotice from "@/components/common/TaxBenefitNotice";
 
@@ -12,7 +12,6 @@ export default function ProgramDetailPage() {
   const [isVisible, setIsVisible] = useState(false);
   const { id } = useParams();
   const program = programsData.find((p) => p.id === id);
-  console.log("this is id--->", id);
   useEffect(() => {
     setIsVisible(true);
   }, []);
@@ -54,7 +53,7 @@ export default function ProgramDetailPage() {
           <section className="py-20 px-4 sm:px-6 lg:px-8 bg-card">
              <TaxBenefitNotice className="mb-8 rounded-lg" />
             <div className="max-w-6xl mx-auto">
-              <Program data={programsData.slice(3, programsData.length)} />
+              <Program data={programsData.filter((p) => !p.isActive)} />
             </div>
           </section>
         ) : (
@@ -199,18 +198,18 @@ export default function ProgramDetailPage() {
                   </p>
                   <div className="space-y-3">
                     <a
-                      href="tel:+919419348783"
+                      href={phoneHref}
                       className="flex items-center gap-3 text-[#3eb249] font-semibold hover:underline"
                     >
                       <Phone className="w-5 h-5" />
-                      <span>+91-7302016664</span>
+                      <span>{siteSettings.phone}</span>
                     </a>
                     <a
-                      href="mailto:info@kalyandharatrust.org"
+                      href={emailHref}
                       className="flex items-center gap-3 text-[#3eb249] font-semibold hover:underline"
                     >
                       <Mail className="w-5 h-5" />
-                      <span className="text-sm">info@kalyandharatrust.org</span>
+                      <span className="text-sm">{siteSettings.email}</span>
                     </a>
                   </div>
                 </div>

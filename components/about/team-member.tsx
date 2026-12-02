@@ -3,7 +3,7 @@ import Image from "next/image";
 interface TeamMemberProps {
   name: string;
   role: string;
-  image?: string;
+  image?: string | null;
 }
 
 export function TeamMember({ name, role, image }: TeamMemberProps) {

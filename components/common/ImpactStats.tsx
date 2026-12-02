@@ -1,4 +1,4 @@
-import { impactStats } from '@/app/constants/impactStatsData'
+import { impactStats } from '@/lib/content'
 import React from 'react'
 
 const ImpactStats = () => {

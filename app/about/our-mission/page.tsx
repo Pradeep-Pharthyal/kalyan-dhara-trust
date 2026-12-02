@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { missionPiller } from "@/app/types/missionPillers";
-import { missionPillerData } from "@/app/constants/missionPillerData";
+import { aboutContent, missionPillerData } from "@/lib/content";
 
 function MissionPillarCard({ title, description }: missionPiller) {
   return (
@@ -28,11 +28,7 @@ export default function OurMissionPage() {
           <h1 className="text-4xl font-bold mb-8">Our Mission</h1>
 
           <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-            Our mission is to make a positive impact by currently focusing our
-            efforts on three key areas: education support, healthcare services,
-            and compassionate care for animals. Through these initiatives, we
-            aim to bring meaningful and lasting change to the communities we
-            serve.
+            {aboutContent.missionPage.intro}
           </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4">
@@ -50,10 +46,7 @@ export default function OurMissionPage() {
           </div>
 
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Everything we do is driven by empathy, responsibility, and the
-            desire to make a real difference. With the support of our volunteers
-            and donors, we continue working towards a more caring and inclusive
-            society.
+            {aboutContent.missionPage.closing}
           </p>
         </div>
       </section>
