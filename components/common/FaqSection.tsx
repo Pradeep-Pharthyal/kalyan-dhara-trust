@@ -1,6 +1,7 @@
 "use client"
 
 import { faqType } from "@/app/types/faq";
+import { faqSubheading } from "@/lib/content";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
@@ -18,7 +19,7 @@ const FaqSection = ({ data }: faqSectionProp) => {
           Frequently Asked Questions
         </h2>
         <p className="text-center text-muted-foreground mb-12">
-          Find answers to common questions about Kalyan Dharan Trust
+          {faqSubheading}
         </p>
 
         <div className="space-y-4">

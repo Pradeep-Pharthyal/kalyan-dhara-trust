@@ -2,9 +2,11 @@
 
 import type React from "react"
 
+import { usePathname } from "next/navigation"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/providers/theme-provider"
 import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
 import { FloatingIcons } from "@/components/floating-icons"
 
 export function RootLayoutClient({
@@ -12,16 +14,16 @@ export function RootLayoutClient({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // The CMS admin panel renders its own full-screen UI.
+  if (usePathname()?.startsWith("/keystatic")) return <>{children}</>
+
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`font-sans antialiased`}>
-        <ThemeProvider>
-          <Header />
-          <main>{children}</main>
-          <FloatingIcons />
-          <Analytics />
-        </ThemeProvider>
-      </body>
-    </html>
+    <ThemeProvider>
+      <Header />
+      <main>{children}</main>
+      <Footer />
+      <FloatingIcons />
+      <Analytics />
+    </ThemeProvider>
   )
 }

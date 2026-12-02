@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Menu, X, Moon, Sun, ChevronDown } from "lucide-react";
 import { useTheme } from "@/providers/theme-provider";
 import Image from "next/image";
-import { navigationData } from "@/app/constants/navigationData";
+import { navigationData } from "@/lib/content";
 
 const { aboutSubmenu, programsSubmenu } = navigationData;
 

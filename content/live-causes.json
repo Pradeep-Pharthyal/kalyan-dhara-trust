@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "title": "Support Gau Mata Care Program",
+      "description": "Gaon ke kai gauvansh bimari aur bhookh se pareshan hain. Is program ke zariye hum Gau Mata ke liye ilaaj, poshan aur suraksha ka intezam kar rahe hain. Aapka sahyog gau seva ko majboot banata hai.",
+      "status": "active"
+    },
+    {
+      "title": "Educating Children, Transforming Lives",
+      "description": "Gaon ke kai bachche sirf paison ki kami ki wajah se padhai chhod dete hain. Is initiative ke zariye hum unhe books, school fees aur guidance provide kar rahe hain taaki woh apna bhavishya khud bana sakein.",
+      "status": "active"
+    },
+    {
+      "title": "Gau Seva & Protection Fund",
+      "description": "Sadkon par chhodi hui gau mata durghatna aur bhookh ka shikar hoti hain. Yeh fund gau shala, chara aur emergency care ke liye banaya gaya hai. Aapka ek chhota yogdan bhi gau raksha mein bada kaam karta hai.",
+      "status": "active"
+    }
+  ]
+}

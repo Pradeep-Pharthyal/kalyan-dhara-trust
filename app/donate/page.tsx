@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-import { bankDetails, qrData } from "../constants/bankDetails";
+import { bankDetails, pageHeaders, qrData, upiQrImage } from "@/lib/content";
 import Hero from "@/components/common/Hero";
-import { donateHeroDetails } from "../constants/heroDetails";
 import { DonationFormData } from "../types/donation";
 import DonationForm from "@/components/donations/DonationForm";
 import { loadRazorpay, openRazorpayCheckout } from "../utils/razorpay";
@@ -91,7 +90,7 @@ export default function DonatePage() {
     <>
       <div className="pt-30">
         {/* Hero */}
-        <Hero data={donateHeroDetails} />
+        <Hero data={pageHeaders.donate} />
 
         {/* Tax Benefit Notice */}
         <TaxBenefitNotice className="mb-8 rounded-lg" />
@@ -258,8 +257,8 @@ export default function DonatePage() {
                 </p>
                 <div className="flex justify-center">
                   <Image
-                    src="/qr/upi-qr.png"
-                    alt="UPI QR for Kalyan Dhara Trust - UCO Bank"
+                    src={upiQrImage}
+                    alt={`UPI QR for ${qrData.HOLDER_NAME} - ${qrData.BANK_NAME}`}
                     width={280}
                     height={280}
                     className="rounded-lg"

@@ -1,89 +1,26 @@
-"use client"
-
 import Link from "next/link"
 import Image from "next/image"
-import { Footer } from "@/components/footer"
 import { Calendar, User, ArrowRight } from "lucide-react"
 import Hero from "@/components/common/Hero"
-import { blogHeroDetails } from "../constants/heroDetails"
+import { pageHeaders } from "@/lib/content"
+import { formatPostDate, getPosts } from "@/lib/content/blog"
 
-export default function BlogPage() {
-  const posts = [
-    {
-      id: 1,
-      title: "Education Transforms Lives: Our Latest Initiative",
-      excerpt:
-        "Discover how our education support program is making a real difference in students' lives and opening doors to new opportunities.",
-      image: "/diverse-students-learning.png",
-      author: "Rajesh Kumar",
-      date: "Dec 15, 2024",
-      category: "Education",
-    },
-    {
-      id: 2,
-      title: "Healthcare for All: Our Community Medical Camps",
-      excerpt:
-        "Learn about our successful medical camps that have brought healthcare services to remote villages and underserved communities.",
-      image: "/healthcare-abstract.png",
-      author: "Dr. Priya Singh",
-      date: "Dec 10, 2024",
-      category: "Healthcare",
-    },
-    {
-      id: 3,
-      title: "Women Empowerment Through Skill Development",
-      excerpt:
-        "Meet the women entrepreneurs who have transformed their lives through our skill development and business training programs.",
-      image: "/diverse-group-women.png",
-      author: "Neha Sharma",
-      date: "Dec 5, 2024",
-      category: "Women Empowerment",
-    },
-    {
-      id: 4,
-      title: "Environmental Conservation Success Stories",
-      excerpt:
-        "Our tree plantation drive has reached a milestone of 50,000 trees planted. Learn about the environmental impact and community involvement.",
-      image: "/lush-rainforest.png",
-      author: "Amit Patel",
-      date: "Nov 28, 2024",
-      category: "Environment",
-    },
-    {
-      id: 5,
-      title: "Child Welfare: Safe Spaces for Our Future",
-      excerpt:
-        "Explore how we're creating safe spaces and nurturing development programs for vulnerable children in our communities.",
-      image: "/diverse-children-playing.png",
-      author: "Meera Devi",
-      date: "Nov 20, 2024",
-      category: "Child Welfare",
-    },
-    {
-      id: 6,
-      title: "Community Development Projects Making a Difference",
-      excerpt:
-        "Witness the transformation of communities through our sustainable development initiatives and infrastructure projects.",
-      image: "/diverse-community-gathering.png",
-      author: "Vikram Singh",
-      date: "Nov 15, 2024",
-      category: "Community",
-    },
-  ]
+export default async function BlogPage() {
+  const posts = await getPosts()
 
   return (
     <>
       <div className="pt-30">
         {/* Hero */}
-        <Hero data={blogHeroDetails} />
+        <Hero data={pageHeaders.blog} />
 
         {/* Blog Posts */}
         <section className="py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {posts.map((post) => (
+              {posts.map(({ slug, entry: post }) => (
                 <article
-                  key={post.id}
+                  key={slug}
                   className="bg-card rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow group"
                 >
                   {/* Image */}
@@ -114,13 +51,13 @@ export default function BlogPage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <Calendar className="w-4 h-4" />
-                        <span>{post.date}</span>
+                        <span>{formatPostDate(post.date)}</span>
                       </div>
                     </div>
 
                     {/* CTA */}
                     <Link
-                      href={`/blog/${post.id}`}
+                      href={`/blog/${slug}`}
                       className="inline-flex items-center gap-2 text-[#3eb249] font-semibold hover:underline group/link"
                     >
                       Read More

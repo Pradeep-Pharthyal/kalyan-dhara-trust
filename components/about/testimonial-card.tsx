@@ -5,7 +5,7 @@ interface TestimonialCardProps {
   name: string
   role: string
   content: string
-  image?: string
+  image?: string | null
 }
 
 export function TestimonialCard({ name, role, content, image }: TestimonialCardProps) {

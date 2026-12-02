@@ -1,4 +1,5 @@
 import { DonationFormData } from "@/app/types/donation";
+import { programsData } from "@/lib/content";
 
 type DonationFormProps = {
   formData: DonationFormData;
@@ -72,14 +73,11 @@ const DonationForm = ({ formData, onChange }: DonationFormProps) => {
           className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3eb249]"
         >
           <option value="">Select a cause</option>
-          <option>Education Support</option>
-          <option>Healthcare Services</option>
-          <option>Animal Rahat</option>
-          {/* <option>Women Empowerment</option>
-          <option>Community Development</option>
-          <option>Child Welfare</option>
-          <option>Environment</option>
-          <option>General Fund</option> */}
+          {programsData
+            .filter((program) => program.isActive)
+            .map((program) => (
+              <option key={program.id}>{program.title}</option>
+            ))}
           <option>Other</option>
         </select>
       </div>

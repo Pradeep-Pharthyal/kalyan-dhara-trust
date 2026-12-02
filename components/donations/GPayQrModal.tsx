@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Modal from "../common/model";
+import { qrData, upiQrImage } from "@/lib/content";
 
 type Props = {
   open: boolean;
@@ -13,8 +14,8 @@ export default function GpayQrModal({ open, onClose }: Props) {
     <Modal open={open} onClose={onClose}>
       <div className="w-full flex justify-center py-4">
         <Image
-          src="/qr/upi-qr.png"
-          alt="UPI QR for Kalyan Dhara Trust - UCO Bank"
+          src={upiQrImage}
+          alt={`UPI QR for ${qrData.HOLDER_NAME} - ${qrData.BANK_NAME}`}
           width={320}
           height={320}
           className="rounded-lg"

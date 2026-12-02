@@ -1,0 +1,62 @@
+{
+  "slides": [
+    {
+      "image": "/images/home/community-care-helpline.jpg",
+      "heading": "Kalyan Dhara Trust",
+      "subHeading": "Care, Protect, Serve – Supporting Communities"
+    },
+    {
+      "image": "/images/home/ngo-team-volunteers.jpg",
+      "heading": "Education Support",
+      "subHeading": "Helping Children Continue Their Learning Journey"
+    },
+    {
+      "image": "/images/home/healthcare-services.jpg",
+      "heading": "Healthcare Services",
+      "subHeading": "Providing Basic Healthcare Where It’s Needed Most"
+    },
+    {
+      "image": "/images/home/animal-rahat.jpg",
+      "heading": "Animal Rahat",
+      "subHeading": "Compassionate Care and Support for Animals in Need"
+    }
+  ],
+  "coreValues": {
+    "heading": "Our Core Values",
+    "items": [
+      {
+        "icon": "heart",
+        "title": "Care",
+        "description": "Providing compassionate healthcare, education, and emotional support to uplift lives with dignity."
+      },
+      {
+        "icon": "shield",
+        "title": "Protect",
+        "description": "Safeguarding vulnerable individuals and communities through advocacy, safety, and empowerment."
+      },
+      {
+        "icon": "hand-helping",
+        "title": "Serve",
+        "description": "Serving society with integrity, transparency, and an unwavering commitment to positive change."
+      }
+    ]
+  },
+  "video": {
+    "heading": "Caring for Every Life",
+    "description": "Watch how your support helps us protect, feed, and care for cows with compassion and dignity.",
+    "url": "/videos/cow-welfare.mp4",
+    "poster": "/images/home/cow-welfare-poster.jpg"
+  },
+  "programsSection": {
+    "heading": "Our Programs",
+    "description": "We work across multiple sectors to create meaningful impact and sustainable change in communities."
+  },
+  "liveCausesSection": {
+    "heading": "Live Causes",
+    "description": "Your support can make a real difference. Explore our ongoing causes and help us bring care, protection, and hope where it’s needed most."
+  },
+  "cta": {
+    "heading": "Make a Difference Today",
+    "description": "Your support helps us continue our mission to care, protect, and serve communities in need. Join us in building a better tomorrow."
+  }
+}
